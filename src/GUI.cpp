@@ -17,7 +17,7 @@ LRESULT CALLBACK PopupProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
                          20, 40, 240, 25, hwnd, (HMENU)ID_POPUP_EDIT, NULL, NULL);
             CreateWindow("BUTTON", "OK", WS_CHILD | WS_VISIBLE | BS_DEFPUSHBUTTON, 
                          90, 80, 100, 30, hwnd, (HMENU)ID_POPUP_BTN, NULL, NULL);
-            SetFocus(GetDlgItem(hwnd, ID_POPUP_EDIT)); 
+            SetFocus(GetDlgItem(hwnd, ID_POPUP_EDIT));
             break;
         case WM_COMMAND:
             if (LOWORD(wParam) == ID_POPUP_BTN) {
@@ -29,7 +29,7 @@ LRESULT CALLBACK PopupProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             }
             break;
         case WM_CLOSE:
-            _inputDone = true; 
+            _inputDone = true;
             DestroyWindow(hwnd);
             break;
         default: 
@@ -199,7 +199,6 @@ LRESULT CALLBACK ChartWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
             int maxPercent = 10;
             double pixelsPerPercent = (double)(centerX - 50) / maxPercent;
 
-            // FIX: Xoa TA_VCENTER
             SetTextAlign(hdc, TA_CENTER);
             TextOut(hdc, centerX / 2, marginY - 30, "MALE", 4);
             TextOut(hdc, centerX + centerX / 2, marginY - 30, "FEMALE", 6);
@@ -239,7 +238,6 @@ LRESULT CALLBACK ChartWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
                     RECT rcFemale = { centerX + 1, yTop, centerX + fLen, yBottom };
                     FillRect(hdc, &rcFemale, hFemaleBrush);
 
-                    // FIX: Xoa TA_VCENTER
                     SetTextAlign(hdc, TA_CENTER);
                     TextOut(hdc, centerX, yTop + barHeight / 4, _ageLabels[i], strlen(_ageLabels[i]));
                 }
@@ -478,7 +476,7 @@ LRESULT CALLBACK IncomeWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam
             if (_pAvgIncomes && _chartMaxIncome > 0) {
                 int numGroups = 11;
                 int rowHeight = chartHeight / numGroups;
-                int barHeight = (int)(rowHeight * 0.6); 
+                int barHeight = (int)(rowHeight * 0.6);
 
                 for (int i = 0; i < numGroups; ++i) {
                     int yRow = marginTop + i * rowHeight;

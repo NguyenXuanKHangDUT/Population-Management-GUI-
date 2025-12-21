@@ -29,6 +29,7 @@ public:
     // checker
     inline size_t size() const;
     inline bool empty() const;
+    
     void clear();
     void resize(size_t newSize);
 

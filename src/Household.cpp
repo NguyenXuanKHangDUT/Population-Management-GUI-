@@ -66,6 +66,7 @@ void Household::removeMember(Person* member) {
     // check marriage
     if (member->getPartner() != nullptr) {
         Person* partner = member->getPartner();
+        
         // Break up
         partner->setPartner(nullptr);
         partner->setpartnerID("null");
@@ -120,9 +121,6 @@ ostream& operator<<(ostream& out, const Household& hh) {
     out << hh.HostPtr->getFullName() << "    ID: " << hh.HostPtr->getPersonID() << endl;
     out << "Members: " << endl;
     out << "Families's income (per month): " << hh.getIncome() << " USD\n";
-    // for (const Person* member : hh.Member) {
-    //     out << " - " << member->getFullName() << " (ID: " << member->getPersonalID() << ", Age: " << member->getAge() << ")" << endl;
-    // }
     for (auto it = hh.nameMember.begin(); it != hh.nameMember.end(); ++it) {
         Person* member = it->second;
         out << " - " << member->getFullName() << " (ID: " << member->getPersonID() << ", Age: " << member->getAge() << ")" << endl;

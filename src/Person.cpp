@@ -28,7 +28,6 @@ Person::Person(const string& pID, const string& hID, const string& fName, const 
 
     // Calculate Age from Birthday 
     // Birthday's format: "DD/MM/YYYY"
-    // this->YearOfBirth = stoi(Birthday.substr(Birthday.find_last_of('/')+1));
     this->YearOfBirth = this->Birthday.getYear();
     this->Age = 2025 - this->YearOfBirth; // Current year is 2025
 

@@ -4,7 +4,6 @@
 #include <iostream>
 #include <string>
 #include <sstream>
-// Khong include <vector> nua
 
 using namespace std;
 
@@ -15,7 +14,6 @@ extern HashMap<string, Person*> IDHash;
 
 extern Person* User;
 
-// --- Login giu nguyen ---
 void login() {
     while (true) {
         string id, pw;
@@ -67,7 +65,6 @@ void login() {
 // --- NETIZEN INTERFACE ---
 bool NetizenInterface::launch() {
     while (true) {
-        // TAO MENU THU CONG BAN TAY
         MyVector<string> opts;
         opts.push_back("1. View my Personal information");   // 0
         opts.push_back("2. View my Household information");  // 1
@@ -92,7 +89,6 @@ bool NetizenInterface::launch() {
         }
         else if (choice == 2) {
             while (true) {
-                // TAO SUB-MENU THU CONG
                 MyVector<string> subOpts;
                 subOpts.push_back("Change Job (Current: " + User->getJob() + ")");
                 subOpts.push_back("Change Income (Current: " + to_string((int)User->getIncome()) + ")");
@@ -134,12 +130,10 @@ bool NetizenInterface::launch() {
     return true;
 }
 
-// --- HOST INTERFACE ---
 bool HostInterface::launch() {
     Host* hostUser = dynamic_cast<Host*>(User);
     
     while (true) {
-        // TAO MENU THU CONG
         MyVector<string> opts;
         opts.push_back("1. View my Personal info");       // 0
         opts.push_back("2. View Household info");         // 1
@@ -174,18 +168,18 @@ bool HostInterface::launch() {
             }
         }
         else if (choice == 3) {
-             if (User->getPartner()) { GuiCout("Already married!"); continue; }
-             while(true) {
-                 string id = GuiCin("Partner ID (or 'back'):");
-                 if(id=="back"||id.empty()) break;
-                 auto t = IDHash.find(id);
-                 if(t==IDHash.end()){GuiCout("Not found"); continue;}
-                 Person* p = t->second;
-                 if(p->getPartner()){GuiCout("Married already"); continue;}
-                 if(hostUser->getGender()==p->getGender()){GuiCout("LGBT no"); continue;}
-                 hostUser->setPartner(p); p->setPartner(hostUser);
-                 GuiCout("Success!"); break;
-             }
+            if (User->getPartner()) { GuiCout("Already married!"); continue; }
+            while(true) {
+                string id = GuiCin("Partner ID (or 'back'):");
+                if(id=="back"||id.empty()) break;
+                auto t = IDHash.find(id);
+                if(t==IDHash.end()){GuiCout("Not found"); continue;}
+                Person* p = t->second;
+                if(p->getPartner()){GuiCout("Married already"); continue;}
+                if(hostUser->getGender()==p->getGender()){GuiCout("LGBT no"); continue;}
+                hostUser->setPartner(p); p->setPartner(hostUser);
+                GuiCout("Success!"); break;
+            }
         }
         else if (choice == 4) {
             if (!hostUser->summonMember()) GuiCout("Add failed/cancelled.");
@@ -197,12 +191,10 @@ bool HostInterface::launch() {
     return true;
 }
 
-// --- ADMIN INTERFACE ---
 bool AdminInterface::launch() {
     Admin* adminUser = dynamic_cast<Admin*>(User);
 
     while (true) {
-        // TAO MENU THU CONG
         MyVector<string> opts;
         opts.push_back("1. View my Info");              // 0
         opts.push_back("2. View Household Info");       // 1
@@ -231,17 +223,17 @@ bool AdminInterface::launch() {
         }
         else if (choice == 2) {
             if (User->getPartner()) { GuiCout("Already married!"); continue; }
-             while(true) {
-                 string id = GuiCin("Partner ID (or 'back'):");
-                 if(id=="back"||id.empty()) break;
-                 auto t = IDHash.find(id);
-                 if(t==IDHash.end()){GuiCout("Not found"); continue;}
-                 Person* p = t->second;
-                 if(p->getPartner()){GuiCout("Married already"); continue;}
-                 if(adminUser->getGender()==p->getGender()){GuiCout("LGBT no"); continue;}
-                 adminUser->setPartner(p); 
-                 GuiCout("Success!"); break;
-             }
+            while(true) {
+                string id = GuiCin("Partner ID (or 'back'):");
+                if(id=="back"||id.empty()) break;
+                auto t = IDHash.find(id);
+                if(t==IDHash.end()){GuiCout("Not found"); continue;}
+                Person* p = t->second;
+                if(p->getPartner()){GuiCout("Married already"); continue;}
+                if(adminUser->getGender()==p->getGender()){GuiCout("LGBT no"); continue;}
+                adminUser->setPartner(p); 
+                GuiCout("Success!"); break;
+            }
         }
         else if (choice == 3) {
             if(!adminUser->summonMember()) GuiCout("Cancelled.");

@@ -354,10 +354,10 @@ void Admin::averageIncome() {
         return;
     }
 
-    // 3. Hien thi Bieu do (Cua so nay se block code lai cho den khi tat di)
+    // 3. Display Income Chart
     GuiShowIncomeChart(avgIncomes, maxIncomeValue);
 
-    // 4. Hien thi Thong ke chi tiet (Sau khi tat bieu do)
+    // 4. Display Text Info
     stringstream ss;
     ss << fixed << setprecision(2);
     
